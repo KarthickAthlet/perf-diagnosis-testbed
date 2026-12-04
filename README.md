@@ -10,3 +10,5 @@ Action against real pull requests.
 - `perf.config.json` and `perf.budgets.json` hold the pages to test and the budgets.
 - `thirdparty/widget.js` is a deliberately slow script, served from cdn.jsdelivr.net when a
   test PR wants a "third party".
+
+CAL-3 control (A0): README-only change; the site is unchanged.
