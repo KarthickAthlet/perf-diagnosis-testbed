@@ -1,0 +1,56 @@
+# CAL-3 Part B only: Lighthouse CI on the benchmark branches (cal3-lhci/*). Never runs on main
+# or on pull requests. One collection (3 runs, Lighthouse defaults: mobile, simulated
+# throttling), then each assertion profile present in lhci/ is applied to the same reports.
+name: LHCI (CAL-3)
+
+on:
+  push:
+    branches: ['cal3-lhci/**']
+
+permissions:
+  contents: read
+
+jobs:
+  lhci:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Collect
+        run: npx --yes @lhci/cli@0.16.1 collect --staticDistDir=./site --numberOfRuns=3
+      - name: Assert (each profile on the same reports)
+        run: |
+          mkdir -p out
+          for profile in primary recommended; do
+            [ -f "lhci/$profile.json" ] || continue
+            set +e
+            npx --yes @lhci/cli@0.16.1 assert --config="lhci/$profile.json" > "out/$profile.log" 2>&1
+            echo "$?" > "out/$profile.exit"
+            set -e
+            cp .lighthouseci/assertion-results.json "out/$profile-assertions.json" 2>/dev/null || echo '[]' > "out/$profile-assertions.json"
+          done
+      - name: Summarise LCP per run
+        run: |
+          node -e '
+            const fs = require("fs");
+            const files = fs.readdirSync(".lighthouseci").filter((f) => /^lhr-.*\.json$/.test(f));
+            const runs = files.map((f) => JSON.parse(fs.readFileSync(".lighthouseci/" + f, "utf8")))
+              .map((l) => ({ url: l.finalDisplayedUrl || l.finalUrl, lcp: l.audits["largest-contentful-paint"].numericValue,
+                fcp: l.audits["first-contentful-paint"].numericValue, lighthouse: l.lighthouseVersion,
+                chrome: l.environment && l.environment.hostUserAgent }));
+            const lcps = runs.map((r) => r.lcp).sort((a, b) => a - b);
+            const exit = (p) => (fs.existsSync("out/" + p + ".exit") ? Number(fs.readFileSync("out/" + p + ".exit", "utf8")) : null);
+            const summary = { sha: process.env.GITHUB_SHA, runs, medianLcp: lcps[Math.floor(lcps.length / 2)],
+              primaryExit: exit("primary"), recommendedExit: exit("recommended"), runnerImage: process.env.ImageOS + "/" + process.env.ImageVersion };
+            fs.writeFileSync("out/summary.json", JSON.stringify(summary, null, 2));
+            console.log(JSON.stringify(summary));
+          '
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lhci-results
+          path: out/
+          retention-days: 30
