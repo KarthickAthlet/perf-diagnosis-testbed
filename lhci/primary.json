@@ -1,0 +1,9 @@
+{
+  "ci": {
+    "assert": {
+      "assertions": {
+        "largest-contentful-paint": ["error", { "maxNumericValue": 1657, "aggregationMethod": "median" }]
+      }
+    }
+  }
+}
