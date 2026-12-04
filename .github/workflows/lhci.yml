@@ -43,8 +43,16 @@ jobs:
                 chrome: l.environment && l.environment.hostUserAgent }));
             const lcps = runs.map((r) => r.lcp).sort((a, b) => a - b);
             const exit = (p) => (fs.existsSync("out/" + p + ".exit") ? Number(fs.readFileSync("out/" + p + ".exit", "utf8")) : null);
+            const failed = (p) => {
+              const f = "out/" + p + "-assertions.json";
+              if (!fs.existsSync(f)) return null;
+              const a = JSON.parse(fs.readFileSync(f, "utf8"));
+              return [...new Set(a.filter((x) => x.level === "error" && !x.passed).map((x) => x.auditId || x.name))].sort();
+            };
             const summary = { sha: process.env.GITHUB_SHA, runs, medianLcp: lcps[Math.floor(lcps.length / 2)],
-              primaryExit: exit("primary"), recommendedExit: exit("recommended"), runnerImage: process.env.ImageOS + "/" + process.env.ImageVersion };
+              primaryExit: exit("primary"), recommendedExit: exit("recommended"),
+              primaryFailed: failed("primary"), recommendedFailed: failed("recommended"),
+              runnerImage: process.env.ImageOS + "/" + process.env.ImageVersion };
             fs.writeFileSync("out/summary.json", JSON.stringify(summary, null, 2));
             console.log(JSON.stringify(summary));
           '
