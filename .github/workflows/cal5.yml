@@ -1,0 +1,26 @@
+# CAL-5 only: MergeDelta's static server without (cal5/U) or with (cal5/C) Brotli, MergeDelta's
+# Lighthouse invocation, on the unchanged page. Never runs on main or on pull requests.
+# Plan: shipguard docs/calibration/PLAN-CAL-5-COMPRESSION.md.
+name: CAL-5 compression
+
+on:
+  push:
+    branches: ['cal5/**']
+
+permissions:
+  contents: read
+
+jobs:
+  arm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run the arm
+        run: |
+          export CHROME_PATH="$(command -v google-chrome)"
+          echo "CAL4_CHROME $("$CHROME_PATH" --version)"
+          node cal5/harness.mjs "${GITHUB_REF_NAME#cal5/}"
