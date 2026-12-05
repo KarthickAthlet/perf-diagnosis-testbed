@@ -1,0 +1,33 @@
+# CAL-4 only: one cell of the server × invocation crossover per job, on the unchanged page.
+# The cell comes from the branch name (cal4/MM, cal4/ML, cal4/LM, cal4/LL). Never runs on main
+# or on pull requests. Plan: shipguard docs/calibration/PLAN-CAL-4-LCP-LEVELS.md.
+name: CAL-4 crossover
+
+on:
+  push:
+    branches: ['cal4/**']
+
+permissions:
+  contents: read
+
+jobs:
+  cell:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Lighthouse CI 0.16.1 (for server L and invocation L)
+        run: |
+          mkdir -p "$RUNNER_TEMP/lhci" && cd "$RUNNER_TEMP/lhci"
+          npm init -y > /dev/null
+          npm install --no-audit --no-fund @lhci/cli@0.16.1 > /dev/null
+      - name: Run the cell
+        run: |
+          export CHROME_PATH="$(command -v google-chrome)"
+          echo "CAL4_CHROME $("$CHROME_PATH" --version)"
+          node cal4/harness.mjs "${GITHUB_REF_NAME#cal4/}"
+        env:
+          CAL4_LHCI_DIR: ${{ runner.temp }}/lhci
