@@ -1,5 +1,6 @@
 // start-up work
-(function(){ const t = performance.now(); while (performance.now() - t < 20) {} })();
+(function(){ const t = performance.now(); while (performance.now() - t < 280) {} })();
+setTimeout(() => { const t = performance.now(); while (performance.now() - t < 450) {} }, 0);
 window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('add-to-cart').addEventListener('click', () => {
     const t = performance.now(); while (performance.now() - t < 20) {}
