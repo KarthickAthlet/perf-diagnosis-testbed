@@ -4,6 +4,14 @@
     {
       "path": "/",
       "pageGroup": "product"
+    },
+    {
+      "path": "/guide/",
+      "pageGroup": "info"
+    },
+    {
+      "path": "/care.html",
+      "pageGroup": "info"
     }
   ],
   "runs": 3,
