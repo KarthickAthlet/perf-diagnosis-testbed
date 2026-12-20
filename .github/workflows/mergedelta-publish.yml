@@ -29,7 +29,7 @@ jobs:
       # The public MergeDelta publish action, pinned by full commit SHA. No checkout at all:
       # nothing from the repository (and never PR code) runs in this job.
       - name: MergeDelta publish
-        uses: mergedelta/action/publish@de34ebaff947857a6c9faf20e182541e73d1c6c5 # v1.7.2
+        uses: mergedelta/action/publish@424b01fd05a11f8c2eb291a4309a55b0e9aa7a3b # v1.8.0
         with:
           github-token: ${{ github.token }}
           poster: app
