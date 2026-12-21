@@ -1,4 +1,3 @@
-{const start = performance.now(); while(performance.now()-start < 1800) {}}
 import {badge} from "@fixture/badge"; document.documentElement.dataset.badge = badge();
 // start-up work
 (function(){ const t = performance.now(); while (performance.now() - t < 20) {} })();

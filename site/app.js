@@ -5,11 +5,6 @@
   }
 
   // fixture/app.ts
-  {
-    const start = performance.now();
-    while (performance.now() - start < 1800) {
-    }
-  }
   document.documentElement.dataset.badge = badge();
   (function() {
     const t = performance.now();
