@@ -1,5 +1,11 @@
 (() => {
+  // fixture/node_modules/@fixture/badge/index.js
+  function badge() {
+    return "Bundle comparison demo";
+  }
+
   // fixture/app.ts
+  document.documentElement.dataset.badge = badge();
   (function() {
     const t = performance.now();
     while (performance.now() - t < 20) {
