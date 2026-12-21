@@ -20,7 +20,6 @@
   "failOn": "budget",
   "comment": "always",
   "localBuild": {
-    "build": "node fixture/map.mjs",
     "serve": {
       "staticDir": "site"
     }
