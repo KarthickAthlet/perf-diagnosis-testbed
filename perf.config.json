@@ -6,11 +6,15 @@
       "pageGroup": "product"
     },
     {
-      "path": "/guide/",
+      "path": "/guide",
       "pageGroup": "info"
     },
     {
       "path": "/care.html",
+      "pageGroup": "info"
+    },
+    {
+      "path": "/new.html",
       "pageGroup": "info"
     }
   ],
