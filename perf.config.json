@@ -12,6 +12,10 @@
     {
       "path": "/care.html",
       "pageGroup": "info"
+    },
+    {
+      "path": "/new.html",
+      "pageGroup": "info"
     }
   ],
   "runs": 3,

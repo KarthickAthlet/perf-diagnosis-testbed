@@ -74,7 +74,7 @@ jobs:
 
       # The public MergeDelta scan action, pinned by full commit SHA (1b-1 D4).
       - name: MergeDelta scan
-        uses: mergedelta/action/scan@e6a328710e3c02e81579caad058339e2bfb00f4f # v1.9.0
+        uses: mergedelta/action/scan@171b491bdd259c42f71300d2621843e731eb4500 # v1.9.1
         with:
           # No api-key, no api-url, no tokens: this job talks to nothing but the site under test.
           # base-url/pr-url are the production-paired FALLBACK (used when localBuild fails or is
