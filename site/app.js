@@ -8,5 +8,3 @@ window.addEventListener('DOMContentLoaded', () => {
   // the promo slot has reserved space, so this does not shift the page
   setTimeout(() => { const d = document.createElement('div'); d.id = 'promo'; d.textContent = 'Autumn sale: 20% off all chairs'; document.getElementById('promo-slot').appendChild(d); }, 1500);
 });
-
-//# sourceMappingURL=app.js.map
